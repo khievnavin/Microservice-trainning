@@ -25,6 +25,8 @@
         <module>user-service/user-controller</module>
         <module>user-service/user-biz</module>
         <module>user-service/user-entity</module>
+        <module>notification-service</module>
+        <module>common-rocketmq</module>
     </modules>
 
     <properties>
@@ -47,6 +49,11 @@
                 <groupId>com.mpytc.navin</groupId>
                 <artifactId>common-core</artifactId>
                 <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.mpytc.navin</groupId>
+                <artifactId>common-rocketmq</artifactId>
+                <version>0.0.1-SNAPSHOT</version>
             </dependency>
             <dependency>
                 <groupId>com.mpytc.navin</groupId>

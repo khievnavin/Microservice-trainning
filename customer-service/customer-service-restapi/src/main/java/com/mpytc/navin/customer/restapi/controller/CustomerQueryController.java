@@ -49,6 +49,12 @@ public class CustomerQueryController {
         return customerWebMapper.toCustomerResponse(customerResults);
     }
 
+    @GetMapping(value = {"/customer/{customerId}", "/by-customer/{customerId}"})
+    public CustomerResponse getCustomerByCustomerId(@PathVariable String customerId){
+        CustomerResult customerResult = getCustomerByIdUseCase.execute(UUID.fromString(customerId));
+        return customerWebMapper.toCustomerResponse(customerResult);
+    }
+
     @GetMapping("/check-user/{userId}")
     public UserResponse checkUser(@PathVariable String userId){
         return userFeignClient.getById(userId);

@@ -8,9 +8,9 @@ import com.mpytc.navin.order.domain.entity.Product;
 import com.mpytc.navin.order.domain.event.OrderCreatedEvent;
 import com.mpytc.navin.order.domain.exception.OrderDomainException;
 import com.mpytc.navin.order.domain.mapper.OrderDomainMapper;
-import com.mpytc.navin.order.domain.port.output.BusinessRepository;
-import com.mpytc.navin.order.domain.port.output.CustomerRepository;
-import com.mpytc.navin.order.domain.port.output.OrderRepository;
+import com.mpytc.navin.order.domain.port.repository.BusinessRepository;
+import com.mpytc.navin.order.domain.port.repository.CustomerRepository;
+import com.mpytc.navin.order.domain.port.repository.OrderRepository;
 import com.mpytc.navin.order.domain.service.OrderDomainService;
 import com.mpytc.navin.order.domain.valueobject.BusinessId;
 import com.mpytc.navin.order.domain.valueobject.Money;
@@ -19,7 +19,6 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 import java.util.List;
-import java.util.UUID;
 
 
 @Component

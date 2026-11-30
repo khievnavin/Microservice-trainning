@@ -1,4 +1,4 @@
-package com.mpytc.navin.order.domain.port.output;
+package com.mpytc.navin.order.domain.port.repository;
 
 import com.mpytc.navin.order.domain.entity.Order;
 
