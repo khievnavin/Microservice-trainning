@@ -1,11 +1,14 @@
 package com.mpytc.navin.customer.persistence.mapper;
 
+import com.mpytc.navin.customer.domain.dto.CustomerResult;
 import com.mpytc.navin.customer.persistence.entity.CustomerEntity;
 import com.mpytc.navin.customer.domain.valueobject.PhoneNumber;
 import com.mpytc.navin.customer.domain.entity.Customer;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.Named;
+
+import java.util.List;
 
 @Mapper(componentModel = "spring")
 public interface CustomerPersistenceMapper {
@@ -24,4 +27,9 @@ public interface CustomerPersistenceMapper {
     default PhoneNumber toPhoneNumber(String phoneNumber) {
         return phoneNumber == null ? null : new PhoneNumber(phoneNumber);
     }
+
+    @Mapping(source = "id", target = "customerId")
+    CustomerResult toCustomerResult(CustomerEntity customerEntity);
+
+    List<CustomerResult> toCustomerResultList(List<CustomerEntity> customerEntities);
 }
