@@ -8,6 +8,7 @@ import com.mpytc.navin.order.domain.entity.Product;
 import com.mpytc.navin.order.domain.event.OrderCreatedEvent;
 import com.mpytc.navin.order.domain.exception.OrderDomainException;
 import com.mpytc.navin.order.domain.mapper.OrderDomainMapper;
+import com.mpytc.navin.order.domain.port.output.publisher.OrderCreatedMessagePublisher;
 import com.mpytc.navin.order.domain.port.output.repository.BusinessRepository;
 import com.mpytc.navin.order.domain.port.output.repository.CustomerRepository;
 import com.mpytc.navin.order.domain.port.output.repository.OrderRepository;
@@ -32,6 +33,8 @@ public class CreateOrderUseCase {
     private final OrderRepository orderRepository;
     private final CustomerRepository customerRepository;
     private final BusinessRepository businessRepository;
+
+    private final OrderCreatedMessagePublisher orderCreatedMessagePublisher;
 
     public CreateOrderResult execute(CreateOrderCommand createOrderCommand){
         log.info("executing createOrderUseCase:{}", createOrderCommand);
@@ -70,6 +73,9 @@ public class CreateOrderUseCase {
         if (savedOrder == null){
             throw new OrderDomainException("Order not saved into Database");
         }
+
+        //publish event to message broker (topic: ecommerce_order)
+        orderCreatedMessagePublisher.publish(orderCreatedEvent);
 
         return new CreateOrderResult(savedOrder.getId().value());
 
