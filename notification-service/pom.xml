@@ -12,7 +12,6 @@
     <artifactId>notification-service</artifactId>
 
     <dependencies>
-
         <dependency>
             <groupId>com.mpytc.navin</groupId>
             <artifactId>common-rocketmq</artifactId>
@@ -20,7 +19,7 @@
 
         <dependency>
             <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-web</artifactId>
+            <artifactId>spring-boot-starter-webmvc</artifactId>
         </dependency>
     </dependencies>
 

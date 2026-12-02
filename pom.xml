@@ -26,7 +26,6 @@
         <module>user-service/user-biz</module>
         <module>user-service/user-entity</module>
         <module>notification-service</module>
-        <module>common-rocketmq</module>
     </modules>
 
     <properties>
@@ -36,6 +35,7 @@
         <maven-complier-plugin.version>3.15.0</maven-complier-plugin.version>
         <spring-cloud-alibaba.version>2025.1.0.0</spring-cloud-alibaba.version>
         <spring-cloud.version>2025.1.2</spring-cloud.version>
+        <rocketmq-spring.version>2.3.6</rocketmq-spring.version>
     </properties>
 
     <dependencyManagement>

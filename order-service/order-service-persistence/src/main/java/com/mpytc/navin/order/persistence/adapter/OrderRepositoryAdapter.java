@@ -1,7 +1,7 @@
 package com.mpytc.navin.order.persistence.adapter;
 
 import com.mpytc.navin.order.domain.entity.Order;
-import com.mpytc.navin.order.domain.port.repository.OrderRepository;
+import com.mpytc.navin.order.domain.port.output.repository.OrderRepository;
 import com.mpytc.navin.order.persistence.entity.OrderEntity;
 import com.mpytc.navin.order.persistence.mapper.OrderPersistenceMapper;
 import com.mpytc.navin.order.persistence.repository.OrderJpaRepository;

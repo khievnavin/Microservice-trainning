@@ -1,7 +1,7 @@
 package com.mpytc.navin.order.persistence.adapter;
 
 import com.mpytc.navin.order.domain.entity.Business;
-import com.mpytc.navin.order.domain.port.repository.BusinessRepository;
+import com.mpytc.navin.order.domain.port.output.repository.BusinessRepository;
 import com.mpytc.navin.order.persistence.entity.BusinessEntity;
 import com.mpytc.navin.order.persistence.mapper.BusinessPersistenceMapper;
 import com.mpytc.navin.order.persistence.repository.BusinessJpaRepository;
