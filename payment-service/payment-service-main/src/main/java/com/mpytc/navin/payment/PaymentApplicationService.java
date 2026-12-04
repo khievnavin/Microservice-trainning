@@ -7,7 +7,7 @@ import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
 @SpringBootApplication
 @EnableDiscoveryClient
 public class PaymentApplicationService {
-    public static void main(String[] args) {
+    static void main(String[] args) {
         SpringApplication.run(PaymentApplicationService.class, args);
     }
 }
