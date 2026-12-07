@@ -1,7 +1,7 @@
 package com.mpytc.navin.payment.persistence.adapter;
 
 import com.mpytc.navin.payment.domain.entity.Payment;
-import com.mpytc.navin.payment.domain.port.output.PaymentRepository;
+import com.mpytc.navin.payment.domain.port.output.repository.PaymentRepository;
 import com.mpytc.navin.payment.persistence.entity.PaymentEntity;
 import com.mpytc.navin.payment.persistence.mapper.PaymentPersistenceMapper;
 import com.mpytc.navin.payment.persistence.repository.PaymentJpaRepository;

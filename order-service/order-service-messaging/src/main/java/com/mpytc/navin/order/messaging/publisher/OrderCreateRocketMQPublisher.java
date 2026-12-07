@@ -2,6 +2,7 @@ package com.mpytc.navin.order.messaging.publisher;
 
 import com.mpytc.navin.order.domain.event.OrderCreatedEvent;
 import com.mpytc.navin.order.domain.port.output.publisher.OrderCreatedMessagePublisher;
+import com.mpytc.navin.rocketmq.model.PaymentOrderStatus;
 import com.mpytc.navin.rocketmq.model.PaymentRequestModel;
 import com.mpytc.navin.rocketmq.producer.RocketMQProducer;
 import lombok.RequiredArgsConstructor;
@@ -27,6 +28,8 @@ public class OrderCreateRocketMQPublisher implements OrderCreatedMessagePublishe
     PaymentRequestModel paymentRequestModel = PaymentRequestModel.builder()
             .orderId(orderId)
             .customerId(domainEvent.getOrder().getCustomerId().value().toString())
+            .price(domainEvent.getOrder().getPrice().getAmount())
+            .paymentOrderStatus(PaymentOrderStatus.PENDING)
             .build();
 
     Message<PaymentRequestModel> message = MessageBuilder.withPayload(paymentRequestModel)

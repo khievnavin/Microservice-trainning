@@ -1,4 +1,4 @@
-package com.mpytc.navin.payment.domain.port.output;
+package com.mpytc.navin.payment.domain.port.output.repository;
 
 import com.mpytc.navin.order.domain.valueobject.CustomerId;
 import com.mpytc.navin.payment.domain.entity.CreditEntry;

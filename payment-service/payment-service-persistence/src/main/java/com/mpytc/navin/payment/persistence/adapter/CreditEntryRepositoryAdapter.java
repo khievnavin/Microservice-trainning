@@ -2,7 +2,7 @@ package com.mpytc.navin.payment.persistence.adapter;
 
 import com.mpytc.navin.order.domain.valueobject.CustomerId;
 import com.mpytc.navin.payment.domain.entity.CreditEntry;
-import com.mpytc.navin.payment.domain.port.output.CreditEntityRepository;
+import com.mpytc.navin.payment.domain.port.output.repository.CreditEntityRepository;
 import com.mpytc.navin.payment.persistence.entity.CreditEntryEntity;
 import com.mpytc.navin.payment.persistence.mapper.CreditEntryPersistenceMapper;
 import com.mpytc.navin.payment.persistence.repository.CreditEntryJpaRepository;
