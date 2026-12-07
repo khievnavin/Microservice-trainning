@@ -2,24 +2,25 @@ package com.mpytc.navin.payment.persistence.adapter;
 
 import com.mpytc.navin.order.domain.valueobject.CustomerId;
 import com.mpytc.navin.payment.domain.entity.CreditEntry;
-import com.mpytc.navin.payment.domain.port.output.repository.CreditEntityRepository;
+import com.mpytc.navin.payment.domain.port.output.repository.CreditEntryRepository;
 import com.mpytc.navin.payment.persistence.entity.CreditEntryEntity;
 import com.mpytc.navin.payment.persistence.mapper.CreditEntryPersistenceMapper;
 import com.mpytc.navin.payment.persistence.repository.CreditEntryJpaRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
 
+import java.util.Optional;
+
 @Repository
 @RequiredArgsConstructor
-public class CreditEntryRepositoryAdapter implements CreditEntityRepository {
+public class CreditEntryRepositoryAdapter implements CreditEntryRepository {
     private final CreditEntryJpaRepository creditEntryJpaRepository;
     private final CreditEntryPersistenceMapper creditEntryPersistenceMapper;
 
     @Override
-    public CreditEntry findByCustomerId(CustomerId customerId) {
+    public Optional<CreditEntry> findByCustomerId(CustomerId customerId) {
         return creditEntryJpaRepository.findByCustomerId(customerId.value())
-                .map(creditEntryPersistenceMapper::creditEntryEntityToCreditEntry)
-                .orElse(null);
+                .map(creditEntryPersistenceMapper::creditEntryEntityToCreditEntry);
     }
 
     @Override

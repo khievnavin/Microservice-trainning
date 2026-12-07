@@ -6,7 +6,7 @@ import com.mpytc.navin.order.domain.dto.CreateOrderResult;
 import com.mpytc.navin.order.restapi.dto.OrderCreateRequest;
 import com.mpytc.navin.order.restapi.dto.OrderCreateResponse;
 import com.mpytc.navin.order.restapi.mapper.OrderWebMapper;
-import com.mpytc.navin.order.usecase.CreateOrderUseCase;
+import com.mpytc.navin.order.domain.usecase.CreateOrderUseCase;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;

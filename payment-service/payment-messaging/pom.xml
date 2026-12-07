@@ -16,7 +16,6 @@
             <groupId>com.mpytc.navin</groupId>
             <artifactId>common-rocketmq</artifactId>
         </dependency>
-
         <dependency>
             <groupId>com.mpytc.navin</groupId>
             <artifactId>payment-application-service</artifactId>

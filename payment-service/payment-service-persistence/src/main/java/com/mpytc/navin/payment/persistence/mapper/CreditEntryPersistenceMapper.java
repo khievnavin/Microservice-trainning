@@ -12,7 +12,7 @@ public interface CreditEntryPersistenceMapper {
     @Mapping(source = "totalCreditAmount.amount", target = "totalCreditAmount")
     CreditEntryEntity creditEntryToCreditEntryEntity(CreditEntry creditEntry);
 
-    @Mapping(target = "id.value", source = "id")
+    @Mapping(target = "creditEntryId.value", source = "id")
     @Mapping(target = "customerId.value", source = "customerId")
     @Mapping(target = "totalCreditAmount.amount", source = "totalCreditAmount")
     CreditEntry creditEntryEntityToCreditEntry(CreditEntryEntity creditEntryEntity);

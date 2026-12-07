@@ -1,4 +1,4 @@
-package com.mpytc.navin.order.usecase;
+package com.mpytc.navin.order.domain.usecase;
 
 import com.mpytc.navin.order.domain.dto.CreateOrderCommand;
 import com.mpytc.navin.order.domain.dto.CreateOrderResult;

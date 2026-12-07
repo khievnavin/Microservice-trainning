@@ -7,11 +7,11 @@ import lombok.Getter;
 import java.time.ZonedDateTime;
 import java.util.List;
 
-@Getter
-public class PaymentEvent implements DomainEvent<Payment> {
+public abstract class PaymentEvent implements DomainEvent<Payment> {
+
     private final Payment payment;
     private final ZonedDateTime createdAt;
-    private final List<String> failureMessages ;
+    private final List<String> failureMessages;
 
     public PaymentEvent(Payment payment, ZonedDateTime createdAt, List<String> failureMessages) {
         this.payment = payment;
@@ -19,4 +19,15 @@ public class PaymentEvent implements DomainEvent<Payment> {
         this.failureMessages = failureMessages;
     }
 
+    public Payment getPayment() {
+        return payment;
+    }
+
+    public ZonedDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public List<String> getFailureMessages() {
+        return failureMessages;
+    }
 }

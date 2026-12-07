@@ -7,10 +7,12 @@ import lombok.Getter;
 
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
+import java.util.List;
 import java.util.UUID;
 
 @Getter
 public class Payment extends AggregateRoot<PaymentId> {
+
     private final OrderId orderId;
     private final CustomerId customerId;
     private final Money price;
@@ -18,8 +20,23 @@ public class Payment extends AggregateRoot<PaymentId> {
     private PaymentStatus paymentStatus;
     private ZonedDateTime createdAt;
 
+    public void initializePayment() {
+        setId(new PaymentId(UUID.randomUUID()));
+        createdAt = ZonedDateTime.now(ZoneId.of("UTC"));
+    }
+
+    public void validatePayment(List<String> failureMessages) {
+        if (price == null || !price.isGreaterThanZero()) {
+            failureMessages.add("Total price must be greater than zero!");
+        }
+    }
+
+    public void updateStatus(PaymentStatus paymentStatus) {
+        this.paymentStatus = paymentStatus;
+    }
+
     private Payment(Builder builder) {
-        super.setId(builder.id);
+        setId(builder.paymentId);
         orderId = builder.orderId;
         customerId = builder.customerId;
         price = builder.price;
@@ -31,36 +48,29 @@ public class Payment extends AggregateRoot<PaymentId> {
         return new Builder();
     }
 
-    public void validatePayment() {
-        if (orderId == null || customerId == null) {
-            throw new PaymentDomainException("Order id and customer id must be present for a payment");
-        }
 
-        if (price == null || !price.isGreaterThanZero()) {
-            throw new PaymentDomainException("Payment price must be greater than zero");
-        }
+    public OrderId getOrderId() {
+        return orderId;
     }
 
-    public void initializePayment() {
-        if (super.getId() != null || paymentStatus != null) {
-            throw new PaymentDomainException("Payment is not in correct status for initialization");
-        }
-
-        setId(new PaymentId(UUID.randomUUID()));
-        createdAt = ZonedDateTime.now(ZoneId.of("UTC"));
-        paymentStatus = PaymentStatus.PENDING;
+    public CustomerId getCustomerId() {
+        return customerId;
     }
 
-    public void updateStatus(PaymentStatus newPaymentStatus) {
-        if (paymentStatus != PaymentStatus.PENDING) {
-            throw new PaymentDomainException("Payment is not in correct state for status update");
-        }
+    public Money getPrice() {
+        return price;
+    }
 
-        paymentStatus = newPaymentStatus;
+    public PaymentStatus getPaymentStatus() {
+        return paymentStatus;
+    }
+
+    public ZonedDateTime getCreatedAt() {
+        return createdAt;
     }
 
     public static final class Builder {
-        private PaymentId id;
+        private PaymentId paymentId;
         private OrderId orderId;
         private CustomerId customerId;
         private Money price;
@@ -70,8 +80,8 @@ public class Payment extends AggregateRoot<PaymentId> {
         private Builder() {
         }
 
-        public Builder id(PaymentId val) {
-            id = val;
+        public Builder paymentId(PaymentId val) {
+            paymentId = val;
             return this;
         }
 

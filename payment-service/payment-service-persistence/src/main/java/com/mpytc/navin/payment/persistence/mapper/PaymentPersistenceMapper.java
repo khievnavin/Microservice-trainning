@@ -13,7 +13,7 @@ public interface PaymentPersistenceMapper {
     @Mapping(source = "price.amount", target = "price")
     PaymentEntity paymentToPaymentEntity(Payment payment);
 
-    @Mapping(target = "id.value", source = "id")
+    @Mapping(target = "paymentId.value", source = "id")
     @Mapping(target = "customerId.value", source = "customerId")
     @Mapping(target = "orderId.value", source = "orderId")
     @Mapping(target = "price.amount", source = "price")
