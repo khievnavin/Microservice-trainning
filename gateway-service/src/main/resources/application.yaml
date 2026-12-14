@@ -99,7 +99,7 @@ management:
   endpoints:
     web:
       exposure:
-        include: "health,info,gateway"
+        include: "health,info,gateway,*" # not recommended for production
   endpoint:
     gateway:
       access: read_only
@@ -129,8 +129,6 @@ springdoc:
       - name: Business Service
         url: /business-service/v3/api-docs
       - name: User Service
-        url: /user-service/v3/api-docs
-
   #enable: false
 #  api-docs:
 #    enabled: false

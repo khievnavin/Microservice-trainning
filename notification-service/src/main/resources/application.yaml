@@ -11,3 +11,8 @@ rocketmq:
   producer:
     group: ${spring.application.name}-group
 
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"  # not recommended for production
