@@ -84,6 +84,7 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public UserResponse update(String id, UserUpdateRequest userUpdateRequest){
+        log.info("Updating user id={}", id);
 
         UserEntity userEntity = userRepository.findById(id)
                 .orElseThrow(()-> new UserNotFoundException(
@@ -109,6 +110,7 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public UserResponse getById(String id){
+        log.info("Fetching user by id={}", id);
         UserEntity userEntity = userRepository
                 .findById(id)
                 .orElseThrow(()-> new UserNotFoundException(
@@ -120,6 +122,7 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public UserResponse getByUsername(String username) {
+        log.info("Fetching user by username={}", username);
         UserEntity userEntity = userRepository
                 .findByUsername(username)
                 .orElseThrow(() -> new UserNotFoundException(
@@ -136,18 +139,21 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public PageResponse<UserResponse> getUsersByRoleName(String roleName, Pageable pageable) {
+        log.info("Fetching users by role={} page={}", roleName, pageable);
         Slice<UserRepresentation> userRepresentationSlice = keycloakUserService.getKeycloakUsersByRoleName(roleName, pageable);
         return mergeUserEntityWithUserRepresentation(userRepresentationSlice);
     }
 
     @Override
     public PageResponse<UserResponse> getUsers(Pageable pageable) {
+        log.info("Fetching users page={}", pageable);
        Slice<UserRepresentation> userRepresentationSlice = keycloakUserService.getKeycloakUsers(pageable);
         return mergeUserEntityWithUserRepresentation(userRepresentationSlice);
     }
 
     @Override
     public void deleteById(String id) {
+        log.info("Deleting user id={}", id);
         UserEntity userEntity = userRepository
                 .findById(id)
                 .orElseThrow(() -> new UserNotFoundException(

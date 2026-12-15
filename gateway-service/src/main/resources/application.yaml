@@ -2,6 +2,8 @@ server:
   port: 8585
 
 spring:
+  reactor:
+    context-propagation: auto
   application:
     name: gateway-service
   profiles:
@@ -103,6 +105,21 @@ management:
   endpoint:
     gateway:
       access: read_only
+  opentelemetry:
+    resource-attributes:
+      service.name: ${spring.application.name}
+      deployment.environment: "development"
+    logging:
+      export:
+        otlp:
+          endpoint: http://localhost:4318/v1/logs
+    tracing:
+      export:
+        otlp:
+          endpoint: http://localhost:4318/v1/traces
+  tracing:
+    sampling:
+      probability: 1.0
 
 scalar:
   sources:
